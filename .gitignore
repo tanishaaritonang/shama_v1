@@ -24,7 +24,9 @@ tmp/
 
 # .env file
 .env
+.env.docker
 bin
+uploads/
 
 # Project build
 main

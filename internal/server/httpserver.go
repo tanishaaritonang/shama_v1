@@ -22,6 +22,11 @@ import (
 type HttpServer struct {
 	cfg    *config.Config
 	server *http.Server
+	Addr   string
+}
+
+func (s *HttpServer) SetHandler(handler http.Handler) {
+	s.server.Handler = handler
 }
 
 func NewHttpServer(cfg *config.Config) *HttpServer {
@@ -36,12 +41,15 @@ func NewHttpServer(cfg *config.Config) *HttpServer {
 
 	provider.BootstrapHttp(cfg, router)
 
+	addr := fmt.Sprintf("%s:%d", cfg.HttpServer.Host, cfg.HttpServer.Port)
+	
 	return &HttpServer{
 		cfg: cfg,
 		server: &http.Server{
-			Addr:    fmt.Sprintf("%s:%d", cfg.HttpServer.Host, cfg.HttpServer.Port),
+			Addr:    addr,
 			Handler: router,
 		},
+		Addr: addr,
 	}
 }
 
